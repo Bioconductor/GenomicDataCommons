@@ -7,8 +7,8 @@
 #' option. The cache directory will default to the user "cache"
 #' directory according to specifications in
 #' \code{\link[rappdirs]{app_dir}}. However, the user may want to set
-#' this to another direcotory with more or higher performance
-#' storage. 
+#' this to another directory with more or higher performance
+#' storage.
 #'
 #' @return character(1) directory path that serves as
 #' the base directory for GenomicDataCommons downloads.
@@ -18,14 +18,14 @@
 #'     being represented by a path constructed as:
 #'     CACHEDIR/UUID/FILENAME. The cached files can be manipulated
 #'     using standard file system commands (removing, finding,
-#'     etc.). In this sense, the cache sytem is minimalist in design.
-#' 
+#'     etc.). In this sense, the cache system is minimalist in design.
+#'
 #' @examples
 #' gdc_cache()
 #' \dontrun{
 #' gdc_set_cache(getwd())
 #' }
-#' 
+#'
 #' @export
 gdc_cache = function()
 {
@@ -38,7 +38,7 @@ gdc_cache = function()
 
 #' @describeIn gdc_cache (Re)set the GenomicDataCommons cache
 #'     directory
-#' 
+#'
 #' @importFrom utils menu
 #' @importFrom rappdirs app_dir
 #'
@@ -56,7 +56,7 @@ gdc_cache = function()
 #'
 #'
 #' @return the created directory (invisibly)
-#' 
+#'
 #' @export
 gdc_set_cache = function(directory = rappdirs::app_dir(appname =
                                                            "GenomicDataCommons")$cache(),
@@ -68,7 +68,7 @@ gdc_set_cache = function(directory = rappdirs::app_dir(appname =
         dir.create(directory, recursive = TRUE, showWarnings =
                                                     FALSE)
     }
-    
+
     if(is.character(directory) & length(directory)==1) {
         # if directory exists, move on
         if(!dir.exists(directory)) {

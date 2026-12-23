@@ -58,7 +58,7 @@ patients.
 
 The
 [data model for the GDC is complex](https://gdc.cancer.gov/developers/gdc-data-model/gdc-data-model-components),
-but it worth a quick overview and a graphical representation is included here. 
+but it worth a quick overview and a graphical representation is included here.
 
 ![The data model is encoded as a
 so-called property graph. Nodes represent entities such as Projects,
@@ -125,7 +125,7 @@ quantified as raw counts using `STAR` from ovarian cancer patients.
 
 ```{r manifest}
 ge_manifest <- files() |>
-    filter( cases.project.project_id == 'TCGA-OV') |> 
+    filter( cases.project.project_id == 'TCGA-OV') |>
     filter( type == 'gene_expression' ) |>
     filter( analysis.workflow_type == 'STAR - Counts')  |>
     manifest()
@@ -137,10 +137,10 @@ head(ge_manifest)
 After  the `r nrow(ge_manifest)` gene expression files
 specified in the query above. Using multiple processes to do the download very
 significantly speeds up the transfer in many cases.  On a standard 1Gb
-connection, the following completes in about 30 seconds. The first time the 
+connection, the following completes in about 30 seconds. The first time the
 data are downloaded, R will ask to create a cache directory (see `?gdc_cache`
 for details of setting and interacting with the cache). Resulting
-downloaded files will be stored in the cache directory. Future access to 
+downloaded files will be stored in the cache directory. Future access to
 the same files will be directly from the cache, alleviating multiple downloads.
 
 ```{r downloadQS, eval=FALSE}
@@ -156,7 +156,7 @@ have needed to include a `token`.  Details are available in
 ### Clinical data
 
 Accessing clinical data is a very common task. Given a set of `case_ids`,
-the `gdc_clinical()` function will return a list of four `tibble`s. 
+the `gdc_clinical()` function will return a list of four `tibble`s.
 
 - demographic
 - diagnoses
@@ -176,11 +176,11 @@ head(clindat[["diagnoses"]])
 
 ### General metadata queries
 
-The `r Biocpkg("GenomicDataCommons")` package can access the significant 
-clinical, demographic, biospecimen, and annotation information 
+The `r Biocpkg("GenomicDataCommons")` package can access the significant
+clinical, demographic, biospecimen, and annotation information
 contained in the NCI GDC. The `gdc_clinical()` function will often
 be all that is needed, but the API and `r Biocpkg("GenomicDataCommons")` package
-make much flexibility if fine-tuning is required. 
+make much flexibility if fine-tuning is required.
 
 ```{r metadataQS}
 expands = c("diagnoses","annotations",
@@ -473,7 +473,7 @@ example)? Well, we have a couple of possible ways to discover available fields.
 The first is based on base R functionality and some intuition.
 
 ```{r filtAvailFields}
-grep('pro',available_fields('files'),value=TRUE) |> 
+grep('pro',available_fields('files'),value=TRUE) |>
     head()
 ```
 
@@ -483,9 +483,9 @@ guesses for where our information might be in the files records.  We need to
 know where because we need to construct the appropriate filter.
 
 ```{r filtProgramID}
-files() |> 
-    facet('cases.project.project_id') |> 
-    aggregations() |> 
+files() |>
+    facet('cases.project.project_id') |>
+    aggregations() |>
     head()
 ```
 
@@ -502,14 +502,14 @@ qfiles |> count()
 ```
 
 Asking for a `count()` of results given these new filter criteria gives `r
-qfiles |> count()` results. Filters can be chained (or nested) to 
+qfiles |> count()` results. Filters can be chained (or nested) to
 accomplish the same effect as multiple `&` conditionals. The `count()`
 below is equivalent to the `&` filtering done above.
 
 ```{r filtChain}
 qfiles2 = files() |>
-    filter( cases.project.project_id == 'TCGA-OV') |> 
-    filter( type == 'gene_expression') 
+    filter( cases.project.project_id == 'TCGA-OV') |>
+    filter( type == 'gene_expression')
 qfiles2 |> count()
 (qfiles |> count()) == (qfiles2 |> count()) #TRUE
 ```
@@ -612,8 +612,8 @@ example. Otherwise, consider using the approach shown above, perhaps
 in parallel.
 
 ```{r bulkDL, eval=FALSE}
-# Requires gcd_client command-line utility to be isntalled
-# separately. 
+# Requires gcd_client command-line utility to be installed
+# separately.
 fnames = gdcdata(manifest_df$id[3:10], access_method = 'client')
 ```
 
@@ -802,4 +802,3 @@ pipeline-style programming.
 - The GenomicDataCommons package uses the
 [alternative request format (POST)](https://docs.gdc.cancer.gov/API/Users_Guide/Search_and_Retrieval/#alternative-request-format)
 to allow very large request bodies.
-

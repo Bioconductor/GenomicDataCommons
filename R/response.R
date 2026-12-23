@@ -1,14 +1,14 @@
 #' Fetch \code{\link{GDCQuery}} metadata from GDC
 #'
 #' @aliases GDCResponse
-#' 
+#'
 #' @param x a \code{\link{GDCQuery}} object
 #' @param from integer index from which to start returning data
 #' @param size number of records to return
 #' @param ... passed to httr (good for passing config info, etc.)
 #' @param response_handler a function that processes JSON (as text)
 #' and returns an R object.  Default is \code{\link[jsonlite]{fromJSON}}.
-#' 
+#'
 #' @rdname response
 #'
 #' @return A \code{GDCResponse} object which is a list with the following
@@ -19,8 +19,8 @@
 #' \item{aggregations}
 #' \item{pages}
 #' }
-#' 
-#' 
+#'
+#'
 #' @examples
 #'
 #' # basic class stuff
@@ -31,7 +31,7 @@
 #'
 #' # And results from query
 #' resp$results[[1]]
-#' 
+#'
 #' @export
 response = function(x,...) {
     UseMethod('response',x)
@@ -44,28 +44,28 @@ response = function(x,...) {
 #'
 #' @return integer(1) representing the count of records that will
 #'  be returned by the current query
-#' 
+#'
 #' @examples
 #' # total number of projects
 #' projects() |> count()
 #'
 #' # total number of cases
 #' cases() |> count()
-#' 
+#'
 #' @export
 count = function(x,...) {
     UseMethod('count',x)
 }
 
-#' @describeIn count
+#' @describeIn count GDC query
 #'
 #' @export
 count.GDCQuery = function(x,...) {
     resp = x |> response(size=1)
     return(resp$pages$total)
-}    
+}
 
-#' @describeIn count
+#' @describeIn count GDC response
 #'
 #' @export
 count.GDCResponse = function(x,...) {
@@ -89,9 +89,9 @@ count.GDCResponse = function(x,...) {
 }
 
 #' @rdname response
-#' 
+#'
 #' @importFrom jsonlite fromJSON
-#' 
+#'
 #' @export
 response.GDCQuery = function(x, from = 0, size = 10, ...,
                              response_handler = jsonlite::fromJSON) {
@@ -108,7 +108,7 @@ response.GDCQuery = function(x, from = 0, size = 10, ...,
                                          as="text", encoding = "UTF-8"))
     res = tmp$data$hits
     idfield = paste0(sub('s$','',entity_name(x)),'_id')
-    ## the following code just sets names on the 
+    ## the following code just sets names on the
     structure(
         list(results = .prepareResults(res,idfield),
              query   = x,
@@ -119,7 +119,7 @@ response.GDCQuery = function(x, from = 0, size = 10, ...,
 }
 
 #' @rdname response
-#' 
+#'
 #' @export
 response_all = function(x,...) {
     count = count(x)
@@ -134,7 +134,7 @@ response_all = function(x,...) {
 #' @return a \code{list} of \code{data.frame} with one
 #' member for each requested facet. The data frames
 #' each have two columns, key and doc_count.
-#' 
+#'
 #' @examples
 #' # Number of each file type
 #' res = files() |> facet(c('type','data_type')) |> aggregations()
@@ -146,7 +146,7 @@ aggregations = function(x) {
 }
 
 
-#' @describeIn aggregations
+#' @describeIn aggregations GDC query
 #'
 #'
 #' @export
@@ -156,7 +156,7 @@ aggregations.GDCQuery = function(x) {
     return(response(x)$aggregations)
 }
 
-#' @describeIn aggregations
+#' @describeIn aggregations GDC response
 #'
 #'
 #' @export
@@ -169,9 +169,9 @@ aggregations.GDCResponse = function(x) {
 #'
 #' @param x a \code{\link{GDCQuery}} object
 #' @param ... passed on to \code{\link{response}}
-#' 
+#'
 #' @return A (typically nested) \code{list} of GDC records
-#' 
+#'
 #' @examples
 #' qcases = cases() |> results()
 #' length(qcases)
@@ -186,21 +186,21 @@ results = function(x,...) {
 #' @param x a \code{\link{GDCQuery}} object
 #'
 #' @return A (typically nested) \code{list} of GDC records
-#' 
+#'
 #' @examples
 #' # details of all available projects
 #' projResults = projects() |> results_all()
 #' length(projResults)
 #' count(projects())
 #'
-#' 
+#'
 #' @export
 results_all = function(x) {
     UseMethod('results_all',x)
 }
 
 
-#' @describeIn results
+#' @describeIn results GDC query
 #'
 #'
 #' @export
@@ -208,7 +208,7 @@ results.GDCQuery = function(x,...) {
     results(response(x,...))
 }
 
-#' @describeIn results_all
+#' @describeIn results_all GDC query
 #'
 #'
 #' @export
@@ -216,7 +216,7 @@ results_all.GDCQuery = function(x) {
     results(response_all(x))
 }
 
-#' @describeIn results
+#' @describeIn results GDC response
 #'
 #'
 #' @export
@@ -227,7 +227,7 @@ results.GDCResponse = function(x,...) {
     )
 }
 
-#' @describeIn results_all
+#' @describeIn results_all GDC response
 #'
 #'
 #' @export
@@ -262,7 +262,7 @@ results_all.GDCResponse = function(x) {
     hits <- lapply(hits, lapply, unlist) # collapse field elt 'list'
     class(hits) <- c(type_list, "gdc_list", "list")
     hits
-}   
+}
 
 #' @importFrom stats setNames
 #' @importFrom xml2 xml_find_all xml_text
@@ -291,4 +291,3 @@ results_all.GDCResponse = function(x) {
 
     as.data.frame(columns, stringsAsFactors=FALSE)
 }
-
