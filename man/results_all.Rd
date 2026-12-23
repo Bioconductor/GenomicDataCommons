@@ -23,9 +23,9 @@ results_all
 }
 \section{Methods (by class)}{
 \itemize{
-\item \code{results_all(GDCQuery)}: 
+\item \code{results_all(GDCQuery)}: GDC query
 
-\item \code{results_all(GDCResponse)}: 
+\item \code{results_all(GDCResponse)}: GDC response
 
 }}
 \examples{

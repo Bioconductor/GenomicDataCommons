@@ -47,11 +47,11 @@ genes(...)
 \item{filters}{a filter list, typically created using \code{\link{make_filter}}, or added
 to an existing \code{GDCQuery} object using \code{\link{filter}}.}
 
-\item{facets}{a character vector of facets for counting common values. 
+\item{facets}{a character vector of facets for counting common values.
 See \code{\link{available_fields}}. In general, one will not specify this parameter
 but will use \code{\link{facet}} instead.}
 
-\item{expand}{a character vector of "expands" to include in returned data. See 
+\item{expand}{a character vector of "expands" to include in returned data. See
 \code{\link{available_expand}}}
 
 \item{fields}{a character vector of fields to return. See \code{\link{available_fields}}.
@@ -82,21 +82,21 @@ is required for accessing certain datasets.
 \itemize{
 \item \code{cases()}: convenience constructor for a GDCQuery for cases
 
-\item \code{files()}: convenience contructor for a GDCQuery for files
+\item \code{files()}: convenience constructor for a GDCQuery for files
 
-\item \code{projects()}: convenience contructor for a GDCQuery for projects
+\item \code{projects()}: convenience constructor for a GDCQuery for projects
 
-\item \code{annotations()}: convenience contructor for a GDCQuery for annotations
+\item \code{annotations()}: convenience constructor for a GDCQuery for annotations
 
-\item \code{ssms()}: convenience contructor for a GDCQuery for ssms
+\item \code{ssms()}: convenience constructor for a GDCQuery for ssms
 
-\item \code{ssm_occurrences()}: convenience contructor for a GDCQuery for ssm_occurrences
+\item \code{ssm_occurrences()}: convenience constructor for a GDCQuery for ssm_occurrences
 
-\item \code{cnvs()}: convenience contructor for a GDCQuery for cnvs
+\item \code{cnvs()}: convenience constructor for a GDCQuery for cnvs
 
-\item \code{cnv_occurrences()}: convenience contructor for a GDCQuery for cnv_occurrences
+\item \code{cnv_occurrences()}: convenience constructor for a GDCQuery for cnv_occurrences
 
-\item \code{genes()}: convenience contructor for a GDCQuery for genes
+\item \code{genes()}: convenience constructor for a GDCQuery for genes
 
 }}
 \examples{

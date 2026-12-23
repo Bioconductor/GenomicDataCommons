@@ -32,15 +32,15 @@
 #'
 #' @examples
 #' \dontrun{
-#' uuids = files() |> 
-#'   filter(access == "open") |> 
+#' uuids = files() |>
+#'   filter(access == "open") |>
 #'   results() |>
 #'   ids()
 #' file_paths <- transfer(uuids)
 #' file_paths
 #' names(file_paths)
-#' # and with authenication
-#' # REQUIRES gdc_token 
+#' # and with authentication
+#' # REQUIRES gdc_token
 #' # destination <- transfer(uuids,token=gdc_token())
 #' }
 #'
@@ -56,7 +56,7 @@ transfer <-
             GenomicDataCommons::filter( ~ file_id %in% uuids ) |>
             GenomicDataCommons::manifest()
         manifest_file = write_manifest(manifest)
-        
+
 
         dir_arg <- sprintf("--dir %s", destination_dir)
         manifest_arg <- sprintf("--manifest %s", manifest_file)
@@ -81,10 +81,10 @@ transfer <-
     }
 
 #' return gdc-client executable path
-#' 
-#' This function is a convenience function to 
+#'
+#' This function is a convenience function to
 #' find and return the path to the GDC Data Transfer
-#' Tool executable assumed to be named 'gdc-client'. 
+#' Tool executable assumed to be named 'gdc-client'.
 #' The assumption is that the appropriate version of the
 #' GDC Data Transfer Tool is a separate download available
 #' from \href{the GDC website}{https://gdc.cancer.gov/access-data/gdc-data-transfer-tool}
@@ -105,7 +105,7 @@ transfer <-
 #' # this cannot run without first
 #' # downloading the GDC Data Transfer Tool
 #' gdc_client = try(gdc_client(),silent=TRUE)
-#' 
+#'
 #' @export
 gdc_client = function() {
     if(!is.null(getOption('gdc_client')))
@@ -153,7 +153,7 @@ gdc_client_version_validate <-
 #' Transfer Tool, \code{gdc-client}, for available options to be used
 #' in the \code{\link{transfer}} command.
 #'
-#' @describeIn transfer
+#' @describeIn transfer_help queries the command line GDC Data
 #'
 #' @export
 transfer_help <- function() {
