@@ -1,3 +1,16 @@
+## Changes in version 1.40.0
+
+### Bug fixes and minor improvements
+
+* Requests to the GDC API are retried after dropped connections, rate limiting
+(HTTP 429), and server errors (#50).
+* `gdcdata` returns cached files without an internet connection (#97, @hermidalc),
+and `use_cached = FALSE` downloads files again, as documented.
+* The overview vignette explains how to avoid function name conflicts
+(#118, @LiNk-NY, @bd4everyone).
+* Fixed typos and filled in missing method descriptions in the help pages
+(#121, @jeis4wpi).
+
 ## Changes in version 1.32.0
 
 ### Bug fixes and minor improvements
