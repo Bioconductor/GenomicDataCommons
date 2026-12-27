@@ -40,8 +40,18 @@
     to
 }
 
+#" (internal) httr request, retried up to 3 times on dropped connections,
+#" rate limiting (429), timeouts (408), and server errors (5xx). Other 4xx
+#" responses are the caller's mistake, so they fail right away.
+#' @importFrom httr RETRY
+.gdc_request <-
+    function(verb, uri, ...)
+{
+    RETRY(verb, uri, ..., terminate_on = setdiff(400:499, c(408, 429)))
+}
+
 #" (internal) GET endpoint / uri
-#' @importFrom httr GET add_headers stop_for_status
+#' @importFrom httr add_headers stop_for_status
 .gdc_get <-
     function(endpoint, parameters=list(), token=NULL, ..., base=.gdc_base)
 {
@@ -51,7 +61,7 @@
     if(getOption('gdc.verbose',FALSE)) {
       message("GET request uri:\n",uri)
     }
-    response <- GET(uri, add_headers(`X-Auth-Token`=token),
+    response <- .gdc_request("GET", uri, add_headers(`X-Auth-Token`=token),
                     #config = httr::config(ssl_verifypeer = FALSE),
                     ...)
     stop_for_status(response)
@@ -59,7 +69,7 @@
 }
 
 #" (internal) POST endpoint / uri
-#' @importFrom httr POST add_headers write_disk stop_for_status
+#' @importFrom httr add_headers write_disk stop_for_status
 .gdc_post <-
     function(endpoint, body, token=NULL, ..., base=.gdc_base)
 {
@@ -71,8 +81,8 @@
     }
     if('fields' %in% names(body)) 
         body[['fields']] = paste0(body[['fields']],collapse=',')
-    response <- POST(
-        uri, add_headers(
+    response <- .gdc_request(
+        "POST", uri, add_headers(
             `X-Auth-Token` = token,
             Accept = "application/json",
             `Content-Type` = "application/json"
@@ -84,7 +94,7 @@
 }
 
 #" (internal) Download one file from GDC, renaming to remote filename
-#' @importFrom httr GET write_disk add_headers stop_for_status
+#' @importFrom httr write_disk add_headers stop_for_status
 .gdc_download_one <-
     function(uri, destination, overwrite, progress, token=NULL, base=.gdc_base)
 {
@@ -98,7 +108,7 @@
     }
     destfile = file.path(destination, '.partial_download')
     
-    response <- GET(uri, write_disk(destfile, overwrite = TRUE),
+    response <- .gdc_request("GET", uri, write_disk(destfile, overwrite = TRUE),
                     if (progress) progress() else NULL,
                     add_headers(`X-Auth-Token`=token))
     stop_for_status(response)
