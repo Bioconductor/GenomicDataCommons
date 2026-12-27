@@ -41,6 +41,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Sean Davis \email{seandavi@gmail.com}
   \item Martin Morgan \email{martin.morgan@roswellpark.org}
 }
 

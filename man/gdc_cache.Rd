@@ -39,7 +39,7 @@ if one does not exist, set a global option, and query that
 option. The cache directory will default to the user "cache"
 directory according to specifications in
 \code{\link[rappdirs]{app_dir}}. However, the user may want to set
-this to another direcotory with more or higher performance
+this to another directory with more or higher performance
 storage.
 }
 \details{
@@ -47,7 +47,7 @@ The cache structure is currently just a directory with each file
     being represented by a path constructed as:
     CACHEDIR/UUID/FILENAME. The cached files can be manipulated
     using standard file system commands (removing, finding,
-    etc.). In this sense, the cache sytem is minimalist in design.
+    etc.). In this sense, the cache system is minimalist in design.
 }
 \section{Functions}{
 \itemize{

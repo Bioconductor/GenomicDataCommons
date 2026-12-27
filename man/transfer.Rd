@@ -54,20 +54,22 @@ to ensure reliable downloads.
 \item \code{gdc_client_version_validate()}: If you are using the 'client' option, your `gdc-client` should be
 up-to-date (>= 1.3.0).
 
-\item \code{transfer_help()}: 
+\item \code{transfer_help()}: Queries the command line GDC Data Transfer
+Tool, \code{gdc-client}, for available options to be used in the
+\code{\link{transfer}} command.
 
 }}
 \examples{
 \dontrun{
-uuids = files() |> 
-  filter(access == "open") |> 
+uuids = files() |>
+  filter(access == "open") |>
   results() |>
   ids()
 file_paths <- transfer(uuids)
 file_paths
 names(file_paths)
-# and with authenication
-# REQUIRES gdc_token 
+# and with authentication
+# REQUIRES gdc_token
 # destination <- transfer(uuids,token=gdc_token())
 }
 
