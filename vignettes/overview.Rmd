@@ -99,6 +99,23 @@ BiocManager::install('GenomicDataCommons')
 library(GenomicDataCommons)
 ```
 
+## Avoiding function name conflicts
+
+Some `r Biocpkg("GenomicDataCommons")` functions share a name with functions in
+other packages: `filter()` with `r CRANpkg("dplyr")` and `stats`, `select()` and
+`count()` with `r CRANpkg("dplyr")`, and `expand()` with `r CRANpkg("tidyr")`.
+If another package's version is used by mistake, the error can be confusing. We
+suggest running the code in this vignette in a fresh R session.
+
+When you use these packages together, name the package in the call, as in
+`GenomicDataCommons::filter()`, or choose a default once per session with the
+`r CRANpkg("conflicted")` package:
+
+```{r conflicts, eval=FALSE}
+library(conflicted)
+conflicts_prefer(GenomicDataCommons::filter)
+```
+
 ## Check connectivity and status
 
 The `r Biocpkg("GenomicDataCommons")` package relies on having network
