@@ -1,3 +1,16 @@
+#" (internal) Find files in the cache without asking GDC for their names.
+#" Returns paths named by uuid, NA where the cache has no single clear match.
+#" gdc-client may leave an annotations.txt or an unfinished *.partial file
+#" next to the data file; neither is the file itself.
+.gdc_cached_files <- function(uuids) {
+    vapply(uuids, function(uuid) {
+        paths <- list.files(file.path(gdc_cache(), uuid), full.names = TRUE)
+        paths <- paths[!dir.exists(paths) &
+                       !grepl("^annotations\\.txt$|\\.partial$", basename(paths))]
+        if (length(paths) == 1L) paths else NA_character_
+    }, character(1))
+}
+
 #' Download GDC files
 #'
 #' Download one or more files from GDC. Files are downloaded using the
@@ -13,6 +26,8 @@
 #' @param use_cached logical(1) default TRUE indicating that,
 #'     if found in the cache, the file will not be downloaded
 #'     again. If FALSE, all supplied uuids will be re-downloaded.
+#'     When every file is already in the cache, no internet connection
+#'     is needed.
 #'
 #' @param progress logical(1) default TRUE in interactive sessions,
 #'     FALSE otherwise indicating whether a progress par should be
@@ -62,6 +77,11 @@ gdcdata <-
     stopifnot(is.character(uuids))
 
     uuids = trimws(uuids)
+    if (use_cached) {
+        cached = .gdc_cached_files(uuids)
+        if (!anyNA(cached))
+            return(cached)
+    }
     manifest = files(...) |>
             GenomicDataCommons::filter( ~ file_id %in% uuids ) |>
             GenomicDataCommons::manifest()
@@ -70,7 +90,8 @@ gdcdata <-
     fs = file.path(gdc_cache(), manifest[["id"]], manifest[["file_name"]])
 
     # Restrict new manifest to those that we need to download,
-    to_do_manifest = manifest[!file.exists(fs),]
+    # or to everything if the cache is not to be used
+    to_do_manifest = manifest[!use_cached | !file.exists(fs),]
 
     # These are the uuids of the cache misses
     missing_uuids = to_do_manifest[["id"]]
