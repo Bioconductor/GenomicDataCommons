@@ -19,7 +19,9 @@ gdcdata(
 
 \item{use_cached}{logical(1) default TRUE indicating that,
 if found in the cache, the file will not be downloaded
-again. If FALSE, all supplied uuids will be re-downloaded.}
+again. If FALSE, all supplied uuids will be re-downloaded.
+When every file is already in the cache, no internet connection
+is needed.}
 
 \item{progress}{logical(1) default TRUE in interactive sessions,
 FALSE otherwise indicating whether a progress par should be
