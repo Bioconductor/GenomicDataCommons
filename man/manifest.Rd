@@ -20,7 +20,7 @@ manifest(x, from = 0, size = count(x), ...)
 
 \item{from}{Record number from which to start when returning the manifest.}
 
-\item{size}{The total number of records to return.  Default 
+\item{size}{The total number of records to return.  Default
 will return the usually desirable full set of records.}
 
 \item{...}{passed to \code{\link[httr]{PUT}}.}
@@ -43,11 +43,11 @@ that contain file information ("cases" and "files" queries).
 }
 \section{Methods (by class)}{
 \itemize{
-\item \code{manifest(gdc_files)}: 
+\item \code{manifest(gdc_files)}: gdc files
 
-\item \code{manifest(GDCfilesResponse)}: 
+\item \code{manifest(GDCfilesResponse)}: GDC files response
 
-\item \code{manifest(GDCcasesResponse)}: 
+\item \code{manifest(GDCcasesResponse)}: GDC cases response
 
 }}
 \examples{

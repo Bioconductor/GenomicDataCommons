@@ -25,9 +25,9 @@ aggregations
 }
 \section{Methods (by class)}{
 \itemize{
-\item \code{aggregations(GDCQuery)}: 
+\item \code{aggregations(GDCQuery)}: GDC query
 
-\item \code{aggregations(GDCResponse)}: 
+\item \code{aggregations(GDCResponse)}: GDC response
 
 }}
 \examples{
