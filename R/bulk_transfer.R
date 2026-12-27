@@ -153,7 +153,11 @@ gdc_client_version_validate <-
 #' Transfer Tool, \code{gdc-client}, for available options to be used
 #' in the \code{\link{transfer}} command.
 #'
-#' @describeIn transfer_help queries the command line GDC Data
+#' @describeIn transfer Queries the command line GDC Data Transfer
+#'   Tool, \code{gdc-client}, for available options to be used in the
+#'   \code{\link{transfer}} command.
+#'
+#' @export
 #'
 #' @export
 transfer_help <- function() {

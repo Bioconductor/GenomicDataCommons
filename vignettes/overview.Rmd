@@ -612,7 +612,7 @@ example. Otherwise, consider using the approach shown above, perhaps
 in parallel.
 
 ```{r bulkDL, eval=FALSE}
-# Requires gcd_client command-line utility to be installed
+# Requires gdc-client command-line utility to be installed
 # separately.
 fnames = gdcdata(manifest_df$id[3:10], access_method = 'client')
 ```

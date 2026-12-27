@@ -3,11 +3,14 @@
 \name{transfer}
 \alias{transfer}
 \alias{gdc_client_version_validate}
+\alias{transfer_help}
 \title{Bulk data download}
 \usage{
 transfer(uuids, args = character(), token = NULL, overwrite = FALSE)
 
 gdc_client_version_validate(valid_version = .GDC_COMPATIBLE_VERSION)
+
+transfer_help()
 }
 \arguments{
 \item{uuids}{character() vector of GDC file UUIDs}
@@ -50,6 +53,10 @@ to ensure reliable downloads.
 \itemize{
 \item \code{gdc_client_version_validate()}: If you are using the 'client' option, your `gdc-client` should be
 up-to-date (>= 1.3.0).
+
+\item \code{transfer_help()}: Queries the command line GDC Data Transfer
+Tool, \code{gdc-client}, for available options to be used in the
+\code{\link{transfer}} command.
 
 }}
 \examples{
