@@ -1,3 +1,12 @@
+## Changes in version 1.38.1
+
+### Bug fixes and minor improvements
+
+* Requests to the GDC API are retried after dropped connections, rate limiting
+(HTTP 429), and server errors (#50).
+* `gdcdata` returns cached files without an internet connection (#97, @hermidalc),
+and `use_cached = FALSE` downloads files again, as documented.
+
 ## Changes in version 1.32.0
 
 ### Bug fixes and minor improvements
